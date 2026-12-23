@@ -31,4 +31,33 @@ The Power BI report includes interactive dashboards highlighting:
 ## How to Run  
 1. Clone this repository:  
    ```bash  
-   git clone https://github.com/your_username/Advanced-Big-Data-Analytics-Framework.git
+   git clone https://github.com/tapan2003/Big_Data_Renewable_Energy_Prediction.git
+   cd Big_Data_Renewable_Energy_Prediction
+   pip install pandas numpy scikit-learn
+   python evaluate.py
+   ```
+
+## Chronological evaluation
+
+The evaluation uses the earliest 80% of unique timestamps for training and the remaining 20% for testing. All sites at the same timestamp belong to the same split. Missing numeric values are imputed using training medians. Power generation is predicted from contemporaneous weather and nominal capacity. The experiment measures prediction conditional on available weather observations, without assuming future weather forecasts are available.
+
+| Dataset | Model | MAE (MW) | RMSE (MW) | R² |
+|---|---|---:|---:|---:|
+| Solar | Mean baseline | 11.89 | 17.59 | -0.003 |
+| Solar | Linear regression | 7.44 | 10.01 | 0.675 |
+| Solar | Histogram gradient boosting | 1.48 | 3.89 | 0.951 |
+| Wind | Mean baseline | 22.42 | 27.11 | -0.008 |
+| Wind | Linear regression | 10.10 | 13.84 | 0.737 |
+| Wind | Histogram gradient boosting | 6.90 | 11.74 | 0.811 |
+
+The holdout contains 69,793 solar observations and 56,044 wind observations from August to December 2020. Gradient boosting captures nonlinear weather-power relationships and reduces error on both datasets. See `evaluation.json` for exact results and split dates.
+
+## Interactive dashboard
+
+```bash
+pip install -r requirements.txt
+python evaluate.py
+streamlit run app.py
+```
+
+Select solar or wind and enter weather conditions within the observed training ranges. The app loads the saved gradient boosting model and estimates generation in MW. The evaluation tab compares held-out metrics and monthly actual versus predicted generation. Model artifacts are generated locally.

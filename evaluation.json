@@ -1,0 +1,246 @@
+{
+  "solar": {
+    "train_rows": 280313,
+    "test_rows": 69793,
+    "cutoff": "2020-08-07 19:00:00",
+    "train_end": "2020-08-07 18:45:00",
+    "test_end": "2020-12-31 23:45:00",
+    "features": [
+      "Total solar irradiance (W/m2)",
+      "Direct normal irradiance (W/m2)",
+      "Global horizontal irradiance (W/m2)",
+      "Air temperature  (\u00b0C) ",
+      "Atmosphere (hpa)",
+      "Relative humidity (%)",
+      "Nominal Capacity (MW)"
+    ],
+    "models": {
+      "mean_baseline": {
+        "mae_mw": 11.892094753616561,
+        "rmse_mw": 17.58795006983362,
+        "r2": -0.0027625561063395754
+      },
+      "linear_regression": {
+        "mae_mw": 7.439402800118918,
+        "rmse_mw": 10.010532891092065,
+        "r2": 0.6751506108445697
+      },
+      "hist_gradient_boosting": {
+        "mae_mw": 1.479878421829548,
+        "rmse_mw": 3.892593265765173,
+        "r2": 0.9508814300018824
+      }
+    },
+    "monthly_errors": [
+      {
+        "month": "2020-08",
+        "observations": 11620,
+        "mae_mw": 1.3865562746746676,
+        "actual_mean_mw": 12.025313676044284,
+        "predicted_mean_mw": 12.003005397931597
+      },
+      {
+        "month": "2020-09",
+        "observations": 14400,
+        "mae_mw": 1.3806849799475838,
+        "actual_mean_mw": 9.028626657267175,
+        "predicted_mean_mw": 9.219816601142771
+      },
+      {
+        "month": "2020-10",
+        "observations": 14880,
+        "mae_mw": 1.230323198689002,
+        "actual_mean_mw": 8.11174332513219,
+        "predicted_mean_mw": 8.00333920166225
+      },
+      {
+        "month": "2020-11",
+        "observations": 14013,
+        "mae_mw": 1.3808699352406648,
+        "actual_mean_mw": 8.475585921118219,
+        "predicted_mean_mw": 8.305910582140054
+      },
+      {
+        "month": "2020-12",
+        "observations": 14880,
+        "mae_mw": 1.9915435129546384,
+        "actual_mean_mw": 6.611403380315519,
+        "predicted_mean_mw": 7.351827521092889
+      }
+    ],
+    "feature_ranges": {
+      "Total solar irradiance (W/m2)": {
+        "min": 0.0,
+        "max": 1467.0,
+        "median": 1.0
+      },
+      "Direct normal irradiance (W/m2)": {
+        "min": 0.0,
+        "max": 1962.0,
+        "median": 0.0
+      },
+      "Global horizontal irradiance (W/m2)": {
+        "min": 0.0,
+        "max": 1208.0,
+        "median": 0.0
+      },
+      "Air temperature  (\u00b0C) ": {
+        "min": -8.04,
+        "max": 49.7996190860246,
+        "median": 18.17
+      },
+      "Atmosphere (hpa)": {
+        "min": 398.206667,
+        "max": 1100.31056206144,
+        "median": 952.36
+      },
+      "Relative humidity (%)": {
+        "min": 1.4133333,
+        "max": 100.94,
+        "median": 66.061697645617
+      },
+      "Nominal Capacity (MW)": {
+        "min": 30.0,
+        "max": 130.0,
+        "median": 35.0
+      }
+    }
+  },
+  "wind": {
+    "train_rows": 224637,
+    "test_rows": 56044,
+    "cutoff": "2020-08-08 00:00:00",
+    "train_end": "2020-08-07 23:45:00",
+    "test_end": "2020-12-31 23:45:00",
+    "features": [
+      "Wind speed at height of 10 meters (m/s)",
+      "Wind direction at height of 10 meters (\u02da)",
+      "Wind speed at height of 30 meters (m/s)",
+      "Wind direction at height of 30 meters (\u02da)",
+      "Wind speed at height of 50 meters (m/s)",
+      "Wind direction at height of 50 meters (\u02da)",
+      "Wind speed - at the height of wheel hub (m/s)",
+      "Wind speed at the height of wheel hub (\u02da)",
+      "Air temperature  (\u00b0C) ",
+      "Atmosphere (hpa)",
+      "Relative humidity (%)",
+      "Nominal Capacity (MW)"
+    ],
+    "models": {
+      "mean_baseline": {
+        "mae_mw": 22.415922035185528,
+        "rmse_mw": 27.106014312043943,
+        "r2": -0.00804506398816085
+      },
+      "linear_regression": {
+        "mae_mw": 10.103592453116194,
+        "rmse_mw": 13.841793401639118,
+        "r2": 0.7371346477483087
+      },
+      "hist_gradient_boosting": {
+        "mae_mw": 6.8972871748140765,
+        "rmse_mw": 11.736274344500929,
+        "r2": 0.8110229232714893
+      }
+    },
+    "monthly_errors": [
+      {
+        "month": "2020-08",
+        "observations": 9216,
+        "mae_mw": 6.105832407076646,
+        "actual_mean_mw": 18.8092759148329,
+        "predicted_mean_mw": 19.024048101385407
+      },
+      {
+        "month": "2020-09",
+        "observations": 11520,
+        "mae_mw": 6.364876515387114,
+        "actual_mean_mw": 13.044384476252604,
+        "predicted_mean_mw": 15.64371045187909
+      },
+      {
+        "month": "2020-10",
+        "observations": 11889,
+        "mae_mw": 7.752952595694148,
+        "actual_mean_mw": 31.448910056298253,
+        "predicted_mean_mw": 29.505409850247787
+      },
+      {
+        "month": "2020-11",
+        "observations": 11514,
+        "mae_mw": 6.883657907744535,
+        "actual_mean_mw": 27.61628636735311,
+        "predicted_mean_mw": 27.635670141823418
+      },
+      {
+        "month": "2020-12",
+        "observations": 11905,
+        "mae_mw": 7.183833930652989,
+        "actual_mean_mw": 27.18134810720317,
+        "predicted_mean_mw": 27.531388597178157
+      }
+    ],
+    "feature_ranges": {
+      "Wind speed at height of 10 meters (m/s)": {
+        "min": 0.0,
+        "max": 27.926,
+        "median": 4.07
+      },
+      "Wind direction at height of 10 meters (\u02da)": {
+        "min": 0.0,
+        "max": 360.0,
+        "median": 163.098667
+      },
+      "Wind speed at height of 30 meters (m/s)": {
+        "min": 0.0,
+        "max": 29.187,
+        "median": 5.09
+      },
+      "Wind direction at height of 30 meters (\u02da)": {
+        "min": 0.0,
+        "max": 360.0,
+        "median": 168.424
+      },
+      "Wind speed at height of 50 meters (m/s)": {
+        "min": 0.0,
+        "max": 30.819333,
+        "median": 5.511
+      },
+      "Wind direction at height of 50 meters (\u02da)": {
+        "min": 0.0,
+        "max": 360.0,
+        "median": 150.867
+      },
+      "Wind speed - at the height of wheel hub (m/s)": {
+        "min": 0.0,
+        "max": 36.9203,
+        "median": 5.449
+      },
+      "Wind speed at the height of wheel hub (\u02da)": {
+        "min": 0.0,
+        "max": 360.0,
+        "median": 159.3
+      },
+      "Air temperature  (\u00b0C) ": {
+        "min": -22.948,
+        "max": 37.13,
+        "median": 17.38
+      },
+      "Atmosphere (hpa)": {
+        "min": 0.0,
+        "max": 1090.24,
+        "median": 917.9
+      },
+      "Relative humidity (%)": {
+        "min": 1.502,
+        "max": 100.0,
+        "median": 68.0
+      },
+      "Nominal Capacity (MW)": {
+        "min": 66.0,
+        "max": 99.0,
+        "median": 99.0
+      }
+    }
+  }
+}
